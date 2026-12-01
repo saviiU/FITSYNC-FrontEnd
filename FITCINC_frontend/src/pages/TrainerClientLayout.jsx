@@ -5,6 +5,7 @@ const tabs = [
   ['/trainers', 'Book'],
   ['/progress', 'Progress'],
   ['/clients', 'Clients'],
+  ['/my-profile', 'My Profile'],
 ];
 
 export default function TrainerClientLayout() {
