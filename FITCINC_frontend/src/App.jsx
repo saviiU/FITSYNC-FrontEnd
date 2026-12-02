@@ -13,6 +13,7 @@ import TrainerProfile from "./pages/TrainerProfile";
 import WorkoutProgress from "./pages/WorkoutProgress";
 import ClientList from "./pages/ClientList";
 import MyProfile from "./pages/MyProfile";
+import ClientHistory from "./pages/ClientHistory";
 
 function App() {
   return (
@@ -28,6 +29,7 @@ function App() {
           <Route path="/progress" element={<WorkoutProgress />} />
           <Route path="/clients" element={<ClientList />} />
           <Route path="/my-profile" element={<MyProfile />} />
+          <Route path="/clients/:clientId" element={<ClientHistory />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/login" replace />} />

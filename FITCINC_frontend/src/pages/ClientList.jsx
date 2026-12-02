@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 
 const TRAINER_ID = '11111111-1111-1111-1111-111111111111';
@@ -13,6 +14,7 @@ function NoteForm({ clientId, onSaved, onCancel }) {
   });
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
+  
 
   const set = (key) => (e) =>
     setForm({ ...form, [key]: e.target.type === 'checkbox' ? e.target.checked : e.target.value });
@@ -70,11 +72,13 @@ function NoteForm({ clientId, onSaved, onCancel }) {
 }
 
 export default function ClientList() {
+  const navigate = useNavigate();
   const [clients, setClients] = useState([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [noteFor, setNoteFor] = useState(null);
+  
 
   const load = useCallback(async () => {
     try {
@@ -164,6 +168,12 @@ export default function ClientList() {
               <div className="actions">
                 <button className="btn solid" onClick={() => setNoteFor(clientId)}>
                   Add Note
+                </button>
+
+                <button
+                  className="btn ghost"
+                  onClick={() => navigate(`/clients/${clientId}`, { state: { name } })}>
+                  History &amp; Notes
                 </button>
               </div>
             )}

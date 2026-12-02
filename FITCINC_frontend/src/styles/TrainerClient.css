@@ -68,3 +68,4 @@
 .tc-app .filters { background:#f6fbfa; border-radius:12px; padding:10px; margin-top:10px; display:grid; gap:8px; }
 .tc-app .filters label { font-size:12px; color:var(--muted); display:grid; gap:4px; }
 .tc-app .filters select, .tc-app .filters input { width:100%; padding:9px 10px; border:1px solid #cfe3df; border-radius:8px; font:inherit; font-size:13px; }
+.tc-app .locked { color:var(--muted); font-size:12px; margin-top:10px; }
